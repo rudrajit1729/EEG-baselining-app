@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EEG baseline — study tasks</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="top-bar">
+      <h1 class="title">Baseline calibration</h1>
+      <div class="top-actions">
+        <button type="button" id="btn-fullscreen" class="btn btn-ghost" title="Fullscreen (F)">Fullscreen</button>
+      </div>
+    </header>
+
+    <!-- Setup -->
+    <section id="screen-setup" class="screen screen-active">
+      <p class="lede">
+        Three blocks, <strong>2 minutes</strong> each, matching common EEG calibration protocols:
+        mental arithmetic, eyes-open rest, and guided eye movements.
+      </p>
+      <div class="card">
+        <h2>Math difficulty</h2>
+        <p class="hint">Match the participant’s comfort: moderate problems keep load consistent across people.</p>
+        <div class="row gap">
+          <label class="radio-pill">
+            <input type="radio" name="difficulty" value="easy" />
+            <span>Easy</span>
+            <small>2-digit, lighter load</small>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="difficulty" value="medium" checked />
+            <span>Moderate</span>
+            <small>2–3 digit mix</small>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="difficulty" value="hard" />
+            <span>Hard</span>
+            <small>3–4 digit, higher load</small>
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Block order</h2>
+        <p class="hint">Choose the sequence of the three 2-minute blocks (all 6 permutations).</p>
+        <div class="order-grid">
+          <label class="check-order">
+            <input type="radio" name="order" value="math,rest,eye" checked />
+            <span>Math → Rest → Eye</span>
+          </label>
+          <label class="check-order">
+            <input type="radio" name="order" value="math,eye,rest" />
+            <span>Math → Eye → Rest</span>
+          </label>
+          <label class="check-order">
+            <input type="radio" name="order" value="rest,math,eye" />
+            <span>Rest → Math → Eye</span>
+          </label>
+          <label class="check-order">
+            <input type="radio" name="order" value="rest,eye,math" />
+            <span>Rest → Eye → Math</span>
+          </label>
+          <label class="check-order">
+            <input type="radio" name="order" value="eye,math,rest" />
+            <span>Eye → Math → Rest</span>
+          </label>
+          <label class="check-order">
+            <input type="radio" name="order" value="eye,rest,math" />
+            <span>Eye → Rest → Math</span>
+          </label>
+        </div>
+      </div>
+      <button type="button" id="btn-start-flow" class="btn btn-primary btn-large">Begin session</button>
+      <p class="footnote">
+        Keyboard: <kbd>Space</kbd> next math problem · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> exit fullscreen
+      </p>
+    </section>
+
+    <!-- Math -->
+    <section id="screen-math" class="screen" aria-live="polite">
+      <div class="phase-label">Block 1 — Mental mathematics</div>
+      <p class="instruction">
+        Solve each problem <strong>in your head only</strong>. Work as quickly as you comfortably can for the full 2 minutes.
+      </p>
+      <div class="timer" id="math-timer" role="timer">02:00</div>
+      <div class="math-problem" id="math-problem" aria-live="assertive">—</div>
+      <div class="row center gap">
+        <button type="button" id="btn-next-math" class="btn btn-primary">Next problem</button>
+      </div>
+      <p class="hint subtle">Problems are random (multiplication and addition). Do not speak or write.</p>
+    </section>
+
+    <!-- Rest -->
+    <section id="screen-rest" class="screen" aria-live="polite">
+      <div class="phase-label">Block 2 — Resting (eyes open)</div>
+      <p class="instruction rest-copy">
+        Sit comfortably. <strong>Do not</strong> perform mental tasks or follow a task. Simply relax and remain still.
+        Keep your eyes open unless you need to blink naturally. Minimize head and body movement.
+      </p>
+      <div class="timer rest-timer" id="rest-timer" role="timer">02:00</div>
+      <div class="rest-visual" aria-hidden="true"></div>
+    </section>
+
+    <!-- Eye movements -->
+    <section id="screen-eye" class="screen" aria-live="polite">
+      <div class="phase-label">Block 3 — Eye movements &amp; blinks</div>
+      <p class="instruction" id="eye-preamble">
+        Follow the on-screen prompts. When a <strong>moving dot</strong> appears, track it with your eyes only. Keep your head still. Natural blinking is fine.
+      </p>
+      <div class="timer" id="eye-timer" role="timer">02:00</div>
+      <div class="eye-stage">
+        <div id="eye-cue" class="eye-cue">Ready</div>
+        <div id="eye-chase" class="eye-chase eye-chase--hidden" aria-hidden="true">
+          <div id="eye-chase-track" class="eye-chase-track">
+            <div id="eye-dot" class="eye-dot"></div>
+          </div>
+        </div>
+        <div id="eye-sub" class="eye-sub"></div>
+      </div>
+    </section>
+
+    <!-- Done -->
+    <section id="screen-done" class="screen">
+      <h2>Session complete</h2>
+      <p class="lede">You can close this window or return to the start.</p>
+      <button type="button" id="btn-restart" class="btn btn-primary">New session</button>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
