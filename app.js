@@ -145,8 +145,8 @@ const EYE_SEGMENTS = [
     arrows: "v",
   },
   { ms: 20_000, cue: "Blink naturally", sub: "Quick, comfortable blinks", arrows: null },
-  { ms: 15_000, cue: "Keep your eyes closed", sub: "Relax; minimal face movement", arrows: null },
   { ms: 15_000, cue: "Eyes open — fixate on the center", sub: "Steady gaze; blink when needed", arrows: null },
+  { ms: 15_000, cue: "Keep your eyes closed", sub: "Relax; minimal face movement", arrows: null },
 ];
 
 function eyeSegmentsTotalMs() {
